@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অনলাইন ভর্তি ফরম</title>
+<style>
+body{font-family:Arial; background:#f1f5f9;}
+.container{max-width:900px;margin:30px auto;background:#fff;padding:30px;border-radius:14px;box-shadow:0 10px 25px rgba(0,0,0,.15);}
+h1{text-align:center;color:#1e40af;margin-bottom:25px;}
+label{font-weight:bold;margin-top:10px;display:block;}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;margin-bottom:16px;border-radius:8px;border:1px solid #94a3b8;font-size:16px;}
+button{width:100%;padding:14px;font-size:18px;font-weight:bold;background:linear-gradient(90deg,#b8860b,#ffd700);border:none;border-radius:10px;cursor:pointer;}
+button:hover{opacity:.9;}
+.success{display:none;background:#dcfce7;color:#166534;padding:14px;border-radius:10px;text-align:center;margin-top:15px;font-weight:bold;}
+.motto{background:#fefce8;border-left:5px solid gold;padding:15px;font-style:italic;margin:20px 0;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>অনলাইন ভর্তি আবেদন ফরম</h1>
+
+<form id="admissionForm">
+  <label>শিক্ষার্থীর নাম</label><input name="student_name" required>
+  <label>জন্ম তারিখ</label><input type="date" name="dob" required>
+  <label>ভর্তি ইচ্ছুক শ্রেণি</label>
+  <select name="class" required>
+    <option value="">নির্বাচন করুন</option>
+    <option>শিশু</option><option>১ম</option><option>২য়</option>
+    <option>৩য়</option><option>৪র্থ</option><option>৫ম</option>
+  </select>
+  <label>জন্ম নিবন্ধন নম্বর</label><input name="birth_reg" required>
+  <label>পিতার নাম</label><input name="father" required>
+  <label>মাতার নাম</label><input name="mother" required>
+  <label>অভিভাবক</label><input name="guardian">
+  <label>রক্তের গ্রুপ</label><input name="blood_group">
+  <label>ভর্তির তারিখ</label><input type="date" name="admission_date">
+  <label>মোবাইল নম্বর</label><input name="mobile" required>
+  <label>ঠিকানা</label><textarea name="address" rows="3" required></textarea>
+
+  <div class="motto">“আমি সততা ও নৈতিকতার পথে চলব, অধ্যাবসায়ে জ্ঞানার্জন করব এবং বিদ্যালয়ের সুনাম রক্ষা করব।”</div>
+
+  <button type="submit">আবেদন জমা দিন</button>
+</form>
+
+<div class="success" id="successMsg">✅ ফরম সফলভাবে জমা হয়েছে। এখন Print / PDF সেভ করতে পারেন।</div>
+<button id="printBtn" style="display:none;margin-top:15px;padding:12px;font-weight:bold;">Print / Save PDF</button>
+
+</div>
+
+<script>
+// ===========================
+// Apps Script URL বসান এখানে
+// ===========================
+const scriptURL = "https://script.google.com/macros/s/AKfycbwnfazwlPR1Rx4TwvMgD-84iqX02LaiYQsh2_c9W2edA1uLvkBzl146_EPmONNKOOE/exec";
+
+const form = document.getElementById("admissionForm");
+const successMsg = document.getElementById("successMsg");
+const printBtn = document.getElementById("printBtn");
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  fetch(scriptURL, { method: "POST", body: new FormData(form) })
+    .then(res => res.text())
+    .then(txt => {
+      if(txt.trim() === "SUCCESS"){
+        successMsg.style.display = "block";
+        printBtn.style.display = "inline-block";
+        form.reset();
+        window.scrollTo(0,0);
+      } else {
+        alert("❌ ফরম জমা হয়নি: " + txt);
+      }
+    })
+    .catch(() => alert("❌ সার্ভার ত্রুটি"));
+});
+
+// ===== Print / Save PDF =====
+printBtn.addEventListener("click", () => {
+  window.print();
+});
+</script>
+
+</body>
+</html>
